@@ -19,6 +19,8 @@ public function run(): void
         ProvinceSeeder::class,
         CitySeeder::class,
         DistrictSeeder::class,
+        UserSeeder::class,
     ]);
+    
 }
 }

@@ -25,6 +25,19 @@ class CityController extends Controller
         $city = City::create($request->validated());
         return new CityResource($city);
     }
+     // Di dalam CityController.php
+public function restore(int $id)
+{
+    $city = City::onlyTrashed()->findOrFail($id);
+
+    if ($city->province()->withTrashed()->whereKey($city->province_id)->whereNotNull('deleted_at')->exists()) {
+        return response()->json(['message' => 'Province is deleted.'], 409);
+    }
+
+    $city->restore();
+
+    return response()->json(['data' => $city], 200);
+}   
 
     public function show(City $city)
     {
@@ -43,4 +56,6 @@ class CityController extends Controller
         $city->delete();
         return response()->noContent();
     }
+    
+    
 }

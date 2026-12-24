@@ -56,3 +56,16 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Tugas 3: Mengamankan API Wilayah dengan JWT dan Hak Akses
+
+### Autentikasi & Hak Akses
+- Login menggunakan JWT (`POST /api/auth/login`) dan kirimkan header `Authorization: Bearer <token>` untuk mengakses endpoint terproteksi.
+- Pembagian peran: **Admin**, **Operator**, dan **User** sesuai aturan hak akses pada rute API (`403` jika tidak berwenang).
+
+### Soft Delete & Restore
+- Penghapusan data menggunakan *soft delete* (`DELETE .../api/cities/{id}` dan `DELETE .../api/provinces/{id}` -> `204 No Content`).
+- Pemulihan data kota (`POST .../api/cities/{id}/restore`) menggunakan relasi `province()` pada `App\Models\City` dan menangani status:
+  - `200`: data kota berhasil di-restore.
+  - `404`: data tidak ditemukan pada daftar terhapus (`onlyTrashed`).
+  - `409`: gagal di-restore karena data provinsi induk masih terhapus.

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class City extends Model
@@ -11,8 +12,13 @@ class City extends Model
 
     protected $fillable = ['province_id', 'code', 'name'];
 
-public function districts()
-{
-    return $this->hasMany(District::class);
-}
+    public function province(): BelongsTo
+    {
+        return $this->belongsTo(Province::class);
+    }
+
+    public function districts()
+    {
+        return $this->hasMany(District::class);
+    }
 }

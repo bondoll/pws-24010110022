@@ -72,6 +72,12 @@ return [
             'max_files' => env('LOG_DAILY_DAYS', 14),
             'replace_placeholders' => true,
         ],
+        'audit' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/audit.log'),
+            'formatter' => \Monolog\Formatter\JsonFormatter::class,
+            'max_files' => env('LOG_AUDIT_DAYS', 90),
+        ],
 
         'monthly' => [
             'driver' => 'monthly',

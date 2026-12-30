@@ -69,3 +69,13 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
   - `200`: data kota berhasil di-restore.
   - `404`: data tidak ditemukan pada daftar terhapus (`onlyTrashed`).
   - `409`: gagal di-restore karena data provinsi induk masih terhapus.
+
+  ## Tugas 4
+
+### 1. Audit Log (`city.updated`)
+Contoh 1 baris log JSON dari channel `audit` (`storage/logs/audit-YYYY-MM-DD.log`):
+
+```json
+{"message":"city.updated","context":{"user_id":1,"id":1,"changes":{"name":{"old":"Kota Awal","new":"Kota Baru"}}},"level":200,"level_name":"INFO","channel":"audit","datetime":"2026-12-31T04:00:00.000000+08:00","extra":{}}
+
+![Hasil php artisan test hijau](docs/screenshots/php-artisan-test-tugas-4.png)
